@@ -1,0 +1,6 @@
+{
+  "name": "Portal Salud Mental Chañaral",
+  "description": "Plataforma interactiva de promoción de salud mental para la comuna de Chañaral y el Hospital Dr. Jerónimo Méndez Arancibia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
