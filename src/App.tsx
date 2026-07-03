@@ -87,6 +87,17 @@ export default function App() {
   // 4. Copied link indicator
   const [copied, setCopied] = useState(false);
 
+  // Scroll to top on first load to make sure it opens at Section 1 (Inicio)
+  useEffect(() => {
+    // Force scroll to top on page load / mount
+    window.scrollTo({ top: 0, behavior: "instant" as any });
+    
+    // If there's a hash on initial load, remove it so they stay at Section 1
+    if (window.location.hash) {
+      window.history.replaceState("", document.title, window.location.pathname + window.location.search);
+    }
+  }, []);
+
   // Helper to read text aloud (disabled as requested)
   const speakText = (text: string) => {
     // Disabled
@@ -245,15 +256,16 @@ export default function App() {
 
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-cyan-300 text-xs font-bold uppercase tracking-widest mb-6 backdrop-blur">
             <Activity className="w-4 h-4 text-cyan-400 animate-pulse" />
-            <span>Portal de Promoción de Salud Mental</span>
+            <span>Portal Comunitario de Salud Mental</span>
           </div>
 
-          <h1 className={`${getHeadingSizeClass(1)} tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400 leading-tight max-w-5xl mb-6`}>
-            NO HAY SALUD SIN SALUD MENTAL
+          <h1 className={`${getHeadingSizeClass(1)} tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400 leading-tight max-w-5xl mb-6 flex flex-col items-center justify-center`}>
+            <span>NO HAY SALUD SIN</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400 font-black">SALUD MENTAL</span>
           </h1>
 
-          <p className="text-xl md:text-2xl text-slate-300 font-light tracking-wide max-w-2xl mb-12">
-            Cuidar tu mente también es cuidar tu vida.
+          <p className="text-lg md:text-xl text-slate-300 font-light tracking-wide max-w-3xl mb-12 leading-relaxed">
+            Cuidar tu mente también es cuidar tu vida. <span className="text-white block mt-2 font-normal">Un espacio interactivo, cercano y esperanzador diseñado para la comunidad de Chañaral.</span>
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
